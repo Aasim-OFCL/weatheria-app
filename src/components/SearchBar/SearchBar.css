@@ -1,0 +1,41 @@
+.search{
+
+display:flex;
+
+gap:15px;
+
+margin-bottom:20px;
+
+}
+
+.search input{
+
+flex:1;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:18px;
+
+outline:none;
+
+}
+
+.search button{
+
+padding:15px 30px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+background:#3b82f6;
+
+color:white;
+
+}

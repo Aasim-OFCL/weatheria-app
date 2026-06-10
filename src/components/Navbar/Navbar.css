@@ -1,0 +1,21 @@
+.navbar{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:20px;
+
+}
+
+.navbar h1{
+
+font-size:38px;
+
+font-weight:700;
+
+letter-spacing:2px;
+
+}

@@ -1,0 +1,421 @@
+/* =========================
+   BASE
+========================= */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 20px;
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  position: relative;
+  overflow: hidden;
+}
+/* =========================
+   OVERLAY (DARK FILTER)
+========================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ensure UI above overlay */
+.app > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  padding: 20px;
+  text-align: center;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  transition: 0.4s ease;
+}
+
+/* WEATHER COLORS */
+.title.clear {
+  color: #facc15;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+}
+
+.title.rain {
+  color: #38bdf8;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+.title.cloud {
+  color: #cbd5e1;
+  text-shadow: 0 0 10px rgba(203, 213, 225, 0.4);
+}
+
+.title.snow {
+  color: #e2e8f0;
+  text-shadow: 0 0 12px rgba(226, 232, 240, 0.7);
+}
+
+.title.storm {
+  color: #a78bfa;
+  text-shadow: 0 0 14px rgba(167, 139, 250, 0.7);
+}
+
+/* =========================
+   HERO (CENTER SECTION)
+========================= */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  min-height: 40vh;
+
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+
+  border-radius: 20px;
+  margin: 20px;
+  padding: 30px;
+}
+
+.hero h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+  margin-bottom: 20px;
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+.search-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.search-box input {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  width: 220px;
+}
+
+.search-box button {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  cursor: pointer;
+}
+
+/* =========================
+   WEATHER CARD
+========================= */
+.weather-card {
+  width: 360px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.35),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+
+  text-align: center;
+  color: white;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.weather-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    inset 0 0 25px rgba(255, 255, 255, 0.08);
+}
+
+/* CITY IMAGE */
+.city-image {
+  width: 100%;
+  height: 160px;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.city-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: 0.5s ease;
+  filter: brightness(0.9) contrast(1.1);
+}
+
+.weather-card:hover .city-image img {
+  transform: scale(1.15);
+}
+/* =========================
+   FAVORITES
+========================= */
+.favorites {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.favorites button {
+  margin: 5px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* =========================
+   CHART (GLASS STYLE)
+========================= */
+.chart {
+  width: 90%;
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 15px;
+
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+
+  z-index: 3;
+}
+
+.recharts-tooltip-wrapper {
+  z-index: 9999 !important;
+}
+
+.recharts-line-curve {
+  filter: drop-shadow(0px 0px 6px rgba(56, 189, 248, 0.8));
+}
+
+/* =========================
+   MAP
+========================= */
+.map-container {
+  width: 90%;
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 15px;
+
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   SNOW EFFECT
+========================= */
+.snow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  animation: fall linear infinite;
+  filter: blur(0.5px);
+}
+
+.snowflake:nth-child(odd) {
+  left: 20%;
+  animation-duration: 8s;
+}
+
+.snowflake:nth-child(even) {
+  left: 70%;
+  animation-duration: 12s;
+}
+
+.snowflake:nth-child(3n) {
+  left: 40%;
+  animation-duration: 10s;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.suggestions-box {
+  position: absolute;
+
+  top: 100%;     /* 👈 ALWAYS BELOW SEARCH BOX */
+  left: 0;
+
+  width: 100%;   /* matches input width */
+  margin-top: 8px;
+
+  max-height: 180px;
+  overflow-y: auto;
+
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(12px);
+
+  border-radius: 12px;
+  z-index: 999;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.suggestion-item {
+  padding: 10px;
+  cursor: pointer;
+  color: white;
+  transition: 0.2s;
+}
+
+.suggestion-item:hover {
+  background: rgba(59,130,246,0.5);
+}
+
+/* WRAPPER = ONE SINGLE COMPONENT */
+.search-wrapper {
+  width: 270px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10000;   /* 🔥 MUST BE HIGHER THAN WEATHER CARD */
+}
+
+/* search box */
+.search-box {
+  display: flex;
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+}
+
+.search-box button {
+  padding: 12px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  cursor: pointer;
+}
+
+/* 🌍 SUGGESTION DROPDOWN */
+.suggestions-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+
+  z-index: 99999;  /* 🔥 SUPER IMPORTANT */
+
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(12px);
+}
+
+/* ITEMS */
+.suggestion-item {
+  padding: 10px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.suggestion-item:hover {
+  background: rgba(59,130,246,0.5);
+}
+/* SCROLL BAR STYLE */
+.suggestions-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.suggestions-box::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+
+.weather-card h2 {
+  font-size: 20px;
+  margin: 10px 0;
+  letter-spacing: 1px;
+}
+
+.weather-card h1 {
+  font-size: 48px;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+.weather-card p {
+  opacity: 0.85;
+  margin: 5px 0;
+}
+
+.extra {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  padding: 10px 15px;
+
+  background: rgba(255,255,255,0.06);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+}
+
+.extra p {
+  font-size: 14px;
+  margin: 0;
+}

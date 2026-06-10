@@ -1,0 +1,128 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+}
+
+/* BASE APP */
+.app {
+  min-height: 100vh;
+  padding: 20px;
+  transition: 0.5s;
+}
+
+/* THEMES */
+.app.clear { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+.app.cloud { background: linear-gradient(135deg, #4b4b4b, #8a8a8a); }
+.app.rain { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); }
+.app.snow { background: linear-gradient(135deg, #e6f0ff, #cfd9df); color: black; }
+.app.storm { background: linear-gradient(135deg, #141e30, #243b55); }
+
+/* GLOW */
+.bg-glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #3b82f6, transparent 60%);
+  filter: blur(120px);
+  top: -80px;
+  left: -80px;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  font-size: 28px;
+  letter-spacing: 3px;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.search-box input {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  width: 220px;
+}
+
+.search-box button {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+}
+
+/* WEATHER CARD */
+.weather-card {
+  margin: 30px auto;
+  width: 320px;
+  padding: 25px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  text-align: center;
+}
+
+.weather-card h1 {
+  font-size: 55px;
+}
+
+/* FAVORITES */
+.favorites {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.favorites button {
+  margin: 5px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* FORECAST */
+.forecast-grid {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px;
+}
+
+.forecast-card {
+  min-width: 120px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+}
+
+/* CHART */
+.chart {
+  margin-top: 30px;
+  text-align: center;
+}
+
+/* MAP */
+.map-container {
+  margin-top: 30px;
+}
+
+.chart {
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  text-align: center;
+}
+

@@ -1,0 +1,17 @@
+.dashboard {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #334155
+  );
+
+  color: white;
+}
+
+.dashboard-content {
+  max-width: 1400px;
+  margin: auto;
+  padding: 2rem;
+}
